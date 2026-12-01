@@ -15,7 +15,6 @@ import { ProjectDetailSlide } from "./deck/slides/project-detail";
 import { ExperienceSlide } from "./deck/slides/experience";
 import { CertificatesSlide } from "./deck/slides/certificates";
 import { ContactSlide } from "./deck/slides/contact";
-import { ClosingSlide } from "./deck/slides/closing";
 
 const SECTIONS = ["profile", "work", "experience", "credentials", "contact"] as const;
 type Section = (typeof SECTIONS)[number];
@@ -169,7 +168,6 @@ export function PortfolioPdf({ data }: { data: PortfolioPdfData }) {
     section: "contact",
     node: <ContactSlide key="contact" settings={settings} qrCodeDataUrl={qrCodeDataUrl} />,
   });
-  rest.push({ node: <ClosingSlide key="closing" settings={settings} /> });
 
   // Cover = halaman 1, contents = halaman 2, jadi rest[i] jatuh di halaman i + 3.
   const entries = SECTIONS.map((label) => {

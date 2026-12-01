@@ -17,6 +17,7 @@ export function ContactSlide({
   qrCodeDataUrl: string;
 }) {
   const drafts: ItemDraft[] = [
+    { key: "name", value: settings.fullName },
     { key: "email", value: settings.email, href: settings.email && `mailto:${settings.email}` },
     {
       key: "phone",
@@ -25,8 +26,10 @@ export function ContactSlide({
     },
     { key: "github", value: settings.githubUrl, href: settings.githubUrl },
     { key: "linkedin", value: settings.linkedinUrl, href: settings.linkedinUrl },
+    { key: "portfolio", value: settings.portfolioUrl, href: settings.portfolioUrl },
   ];
   const items = drafts.filter((item): item is Item => Boolean(item.value));
+  const lastRow = Math.floor((items.length - 1) / 3);
 
   return (
     <Slide
@@ -58,14 +61,20 @@ export function ContactSlide({
           }}
         >
           <View style={{ flexDirection: "row", flexWrap: "wrap", width: 710 }}>
-            {items.map((item) => {
+            {items.map((item, i) => {
               const cell = (
-                <View style={{ width: 172, paddingRight: 12 }}>
+                <View
+                  style={{
+                    width: 236,
+                    paddingRight: 16,
+                    marginBottom: Math.floor(i / 3) < lastRow ? 14 : 0,
+                  }}
+                >
                   <Text style={{ ...type.micro, color: colors.fgMuted, textTransform: "uppercase" }}>
                     {item.key}
                   </Text>
                   <Text style={{ ...type.small, fontWeight: 700, color: colors.fg, marginTop: 5 }}>
-                    {truncate(item.value.replace(/^https?:\/\//, ""), 24)}
+                    {truncate(item.value.replace(/^https?:\/\//, "").replace(/\/$/, ""), 30)}
                   </Text>
                 </View>
               );
